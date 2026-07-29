@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Para Eliza, com carinho ❤️</title>
+    <meta name="description" content="Um presente de amizade da Letícia para a Eliza.">
+    <style>
+        :root {
+            --bg: #09090d;
+            --card: #14141b;
+            --text: #f7f3f1;
+            --muted: #c9c1c1;
+            --accent: #e9a9b7;
+            --accent2: #ffd8df;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 20% 0%, #291b24 0, transparent 35%), 
+                        radial-gradient(circle at 100% 30%, #1d1b2c 0, transparent 32%), 
+                        var(--bg);
+            color: var(--text);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.7;
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .06;
+            background-image: radial-gradient(#fff 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        nav {
+            position: fixed;
+            z-index: 10;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0b0b0dcc;
+            border: 1px solid #ffffff1a;
+            backdrop-filter: blur(12px);
+            border-radius: 999px;
+            padding: 8px 12px;
+            display: flex;
+            gap: 6px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font: 600 12px Arial, sans-serif;
+        }
+
+        nav a:hover {
+            background: #ffffff14;
+        }
+
+        section {
+            max-width: 1050px;
+            margin: auto;
+            padding: 90px 22px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        .hero-inner {
+            max-width: 760px;
+        }
+
+        .kicker {
+            font: 600 12px Arial, sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent2);
+        }
+
+        h1 {
+            font-size: clamp(48px, 11vw, 105px);
+            line-height: .95;
+            margin: 18px 0;
+            background: linear-gradient(120deg, #fff, #ffd8df, #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(18px, 3vw, 25px);
+            color: var(--muted);
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #24151a;
+            text-decoration: none;
+            font: 700 14px Arial, sans-serif;
+            padding: 13px 22px;
+            border-radius: 999px;
+            box-shadow: 0 10px 30px #e9a9b733;
+        }
+
+        h2 {
+            font-size: clamp(34px, 6vw, 58px);
+            line-height: 1.05;
+            margin: 0 0 18px;
+        }
+
+        .lead {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .date-card {
+            margin-top: 35px;
+            padding: 35px;
+            border: 1px solid #ffffff18;
+            border-radius: 28px;
+            background: linear-gradient(135deg, #ffffff0b, #ffffff03);
+            text-align: center;
+        }
+
+        .date {
+            font-size: 42px;
+            color: var(--accent2);
+            font-weight: bold;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 35px;
+        }
+
+        .photo {
+            margin: 0;
+            overflow: hidden;
+            border-radius: 22px;
+            background: #111;
+            min-height: 280px;
+            border: 1px solid #ffffff12;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .photo:hover img {
+            transform: scale(1.035);
+        }
+
+        .photo:nth-child(1) {
+            grid-row: span 2;
+        }
+
+        .photo:nth-child(4) {
+            grid-column: span 2;
+        }
+
+        .message {
+            background: linear-gradient(145deg, #1c1720, #111118);
+            border: 1px solid #ffffff12;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 35px auto 0;
+            box-shadow: 0 20px 70px #0008;
+        }
+
+        .message p {
+            font-size: 20px;
+            color: #eee;
+        }
+
+        .music {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            background: #ffffff08;
+            border: 1px solid #ffffff12;
+            padding: 22px;
+            border-radius: 22px;
+            margin-top: 30px;
+        }
+
+        .music .disc {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle, #fff 0 8%, var(--accent) 9% 25%, #2a1d23 26% 100%);
+            animation: spin 6s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 22px;
+            color: #aaa;
+            font: 14px Arial, sans-serif;
+        }
+
+        .heart {
+            color: #ff9caf;
+        }
+
+        @media(max-width:650px) {
+            nav {
+                width: calc(100% - 24px);
+                justify-content: center;
+            }
+            nav a {
+                padding: 7px 8px;
+                font-size: 11px;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .photo:nth-child(1), .photo:nth-child(4) {
+                grid-row: auto;
+                grid-column: auto;
+            }
+            .photo {
+                min-height: 360px;
+            }
+            .message {
+                padding: 26px;
+            }
+            .message p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#historia">História</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#carta">Carta</a>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-inner">
+            <div class="kicker">Um presente de amizade</div>
+            <h1>Para Eliza</h1>
+            <p>Porque algumas pessoas chegam na nossa vida e, sem perceber, deixam tudo um pouco mais especial.</p>
+            <a class="btn" href="#historia">Abrir nossa história ↓</a>
+        </div>
+    </section>
+
+    <section id="historia">
+        <div class="kicker">O começo de tudo</div>
+        <h2>Uma data que ficou marcada</h2>
+        <p class="lead">Entre tantos dias que passam, existe um que merece ser lembrado com carinho.</p>
+        <div class="date-card">
+            <div class="date">13 · 09 · 2025</div>
+            <p>O dia em que Letícia e Eliza se conheceram — e uma nova amizade começou a escrever sua própria história.</p>
+        </div>
+    </section>
+
+    <section id="fotos">
+        <div class="kicker">Nossos momentos</div>
+        <h2>Pequenos registros, grandes memórias</h2>
+        <p class="lead">Cada foto guarda um pedacinho das histórias, risadas e momentos que vocês viveram juntas.</p>
+        <div class="grid">
+            <figure class="photo">
+                <img src="Eliza1.jpg" alt="Foto de momento especial 1">
+            </figure>
+            <figure class="photo">
+                <img src="Eliza2.jpg" alt="Foto de momento especial 2">
+            </figure>
+            <figure class="photo">
+                <img src="Eliza3.jpg" alt="Foto de momento especial 3">
+            </figure>
+            <figure class="photo">
+                <img src="Eliza4.jpg" alt="Foto de momento especial 4">
+            </figure>
+        </div>
+    </section>
+
+    <section id="carta">
+        <div class="kicker">De coração</div>
+        <h2>Uma carta para você</h2>
+        <div class="message">
+            <p>Eliza,</p>
+            <p>
+Às vezes a vida nos surpreende da forma mais bonita possível. Em meio a tantos encontros e despedidas, existem pessoas que chegam sem avisar e, pouco a pouco, conquistam um espaço que antes nem sabíamos que existia. Você foi exatamente essa pessoa para mim.
+Desde o dia 13 de setembro de 2025, nossa amizade começou a ser escrita. Talvez, naquele momento, nenhuma de nós imaginasse o quanto essa história significaria no futuro. Entre conversas, risadas, fotos, momentos simples e lembranças inesquecíveis, fomos construindo um laço que hoje faz parte da minha vida de uma forma muito especial.
+Este site não é apenas uma coleção de fotos ou algumas palavras bonitas. Ele é um pedacinho do meu coração transformado em lembrança. Cada detalhe foi pensado para que você saiba o quanto a sua amizade é importante para mim e o quanto sou grata por tudo o que vivemos até aqui.
+Quero que você nunca se esqueça de que, independentemente do tempo, da distância ou dos caminhos que a vida nos levar, sempre vou guardar com carinho tudo o que construímos juntas. As lembranças que criamos são tesouros que ninguém pode apagar, e cada sorriso compartilhado sempre terá um lugar especial dentro de mim.
+Obrigada por ser essa pessoa incrível, por estar presente nos momentos felizes, por dividir tantas histórias e por tornar os meus dias mais leves apenas sendo você. Sua amizade é um presente que eu quero levar comigo por toda a vida.
+Espero que, sempre que você voltar a esta página, consiga sentir um pouco do carinho, da gratidão e do afeto que coloquei em cada palavra.
+Que nossa amizade continue crescendo, que venham novas aventuras, novas fotos, novas risadas e muitos capítulos para escrevermos juntas.
+Com todo o meu carinho,
+Letícia ❤️</p>
+          <a href="https://youtu.be/gUpGTRR4Tt4?si=ZYJyMxt6Uo0c44l4" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="music">
+        <div class="disc">♪</div>
+        <div>
+            <strong>Ouvir nossa música no YouTube ➔</strong><br>
+            <small style="color: var(--muted);">Clique aqui para abrir a trilha sonora</small>
+        </div>
+    </div>
+</a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Feito com <span class="heart">♥</span> por Letícia para Eliza</p>
+    </footer>
+
+</body>
+</html>
